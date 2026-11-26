@@ -1,0 +1,369 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core helper primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.uid == 'AU0NLKlrtWUeExkJsDC8syuinrA2';
+    }
+
+    // Validation helpers
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 80 &&
+        data.phone is string && data.phone.size() <= 20 &&
+        data.city is string && data.city.size() <= 40 &&
+        data.favoriteJobIds is list && data.favoriteJobIds.size() <= 50 &&
+        (data.favoriteJobIds.size() == 0 || data.favoriteJobIds[0] is string) &&
+        (!('cvSpecialty' in data) || (data.cvSpecialty is string && data.cvSpecialty.size() <= 60)) &&
+        (!('cvExperienceYears' in data) || (data.cvExperienceYears is string && data.cvExperienceYears.size() <= 40)) &&
+        (!('cvSkills' in data) || (data.cvSkills is string && data.cvSkills.size() <= 400)) &&
+        (!('cvAvailability' in data) || (data.cvAvailability is string && data.cvAvailability.size() <= 40)) &&
+        (!('cvFileName' in data) || (data.cvFileName is string && data.cvFileName.size() <= 120)) &&
+        (!('cvFileUri' in data) || (data.cvFileUri is string && data.cvFileUri.size() <= 300)) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidJob(data) {
+      return data.restaurant is string && data.restaurant.size() >= 2 && data.restaurant.size() <= 80 &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 80 &&
+        (!('restaurantType' in data) || (data.restaurantType is string && data.restaurantType.size() <= 60)) &&
+        (!('specialty' in data) || (data.specialty is string && data.specialty.size() <= 60)) &&
+        data.city is string && data.city.size() >= 2 && data.city.size() <= 40 &&
+        data.shift is string && data.shift.size() >= 2 && data.shift.size() <= 40 &&
+        data.age is string && data.age.size() <= 40 &&
+        data.salary is string && data.salary.size() >= 1 && data.salary.size() <= 50 &&
+        data.experience is string && data.experience.size() <= 60 &&
+        data.notes is string && data.notes.size() <= 300 &&
+        data.status == 'published' &&
+        data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidJobContact(data) {
+      return data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 20 &&
+        data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128 &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidPendingJob(data) {
+      return data.submittedBy is string && data.submittedBy.size() >= 1 && data.submittedBy.size() <= 128 &&
+        data.submitterName is string && data.submitterName.size() >= 1 && data.submitterName.size() <= 80 &&
+        data.restaurant is string && data.restaurant.size() >= 2 && data.restaurant.size() <= 80 &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 80 &&
+        (!('restaurantType' in data) || (data.restaurantType is string && data.restaurantType.size() <= 60)) &&
+        (!('specialty' in data) || (data.specialty is string && data.specialty.size() <= 60)) &&
+        data.city is string && data.city.size() >= 2 && data.city.size() <= 40 &&
+        data.shift is string && data.shift.size() >= 2 && data.shift.size() <= 40 &&
+        data.age is string && data.age.size() <= 40 &&
+        data.salary is string && data.salary.size() >= 1 && data.salary.size() <= 50 &&
+        data.experience is string && data.experience.size() <= 60 &&
+        data.notes is string && data.notes.size() <= 300 &&
+        data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 20 &&
+        data.status in ['pending', 'approved', 'rejected'] &&
+        data.rejectionReason is string && data.rejectionReason.size() <= 200 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidApplication(data) {
+      return data.jobId is string && isValidId(data.jobId) &&
+        data.jobTitle is string && data.jobTitle.size() >= 2 && data.jobTitle.size() <= 80 &&
+        data.restaurant is string && data.restaurant.size() >= 2 && data.restaurant.size() <= 80 &&
+        data.applicantId is string && data.applicantId.size() >= 1 && data.applicantId.size() <= 128 &&
+        data.applicantName is string && data.applicantName.size() >= 2 && data.applicantName.size() <= 80 &&
+        data.applicantPhone is string && data.applicantPhone.size() >= 7 && data.applicantPhone.size() <= 20 &&
+        data.bio is string && data.bio.size() >= 2 && data.bio.size() <= 400 &&
+        data.cvFileName is string && data.cvFileName.size() <= 120 &&
+        (!('cvSnapshot' in data) || (data.cvSnapshot is string && data.cvSnapshot.size() <= 600)) &&
+        (!('status' in data) || data.status in ['submitted', 'hired']) &&
+        (!('hiredAt' in data) || (data.hiredAt is timestamp && data.hiredAt <= request.time)) &&
+        data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidRestaurantRating(data) {
+      return data.applicationId is string && isValidId(data.applicationId) &&
+        data.jobId is string && isValidId(data.jobId) &&
+        data.restaurant is string && data.restaurant.size() >= 2 && data.restaurant.size() <= 80 &&
+        data.reviewerId is string && data.reviewerId.size() >= 1 && data.reviewerId.size() <= 128 &&
+        data.reviewerName is string && data.reviewerName.size() >= 2 && data.reviewerName.size() <= 80 &&
+        data.stars is int && data.stars >= 1 && data.stars <= 5 &&
+        data.comment is string && data.comment.size() <= 300 &&
+        data.status == 'published' &&
+        data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidNotification(data) {
+      return data.title is string && data.title.size() >= 2 && data.title.size() <= 120 &&
+        data.body is string && data.body.size() >= 2 && data.body.size() <= 400 &&
+        (!('jobId' in data) || (data.jobId is string && data.jobId.size() <= 128)) &&
+        data.audience == 'all' &&
+        data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128 &&
+        data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidAppConfig(data) {
+      return data.appTitle is string && data.appTitle.size() >= 2 && data.appTitle.size() <= 60 &&
+        data.whatsapp is string && data.whatsapp.size() >= 7 && data.whatsapp.size() <= 20 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 100 &&
+        data.bannerText is string && data.bannerText.size() <= 200 &&
+        data.bannerEnabled is bool &&
+        data.quickApplyEnabled is bool &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidAdminRecord(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.grantedAt is timestamp && data.grantedAt <= request.time;
+    }
+
+    // 1. Users Collection (PII protected per user)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        incoming().userId == request.auth.uid &&
+        incoming().keys().hasAll(['userId', 'fullName', 'phone', 'city', 'favoriteJobIds', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'fullName', 'phone', 'city', 'favoriteJobIds', 'cvSpecialty', 'cvExperienceYears', 'cvSkills', 'cvAvailability', 'cvFileName', 'cvFileUri', 'createdAt', 'updatedAt']) &&
+        isValidUserProfile(incoming());
+
+      allow update: if isSignedIn() &&
+        isValidId(userId) &&
+        (request.auth.uid == userId || isAdmin()) &&
+        isValidUserProfile(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phone', 'city', 'favoriteJobIds', 'cvSpecialty', 'cvExperienceYears', 'cvSkills', 'cvAvailability', 'cvFileName', 'cvFileUri', 'updatedAt']);
+
+      allow delete: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+    }
+
+    // 2. Admins Collection
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(userId) &&
+        incoming().userId == userId &&
+        incoming().keys().hasAll(['userId', 'grantedAt']) &&
+        incoming().keys().hasOnly(['userId', 'grantedAt']) &&
+        isValidAdminRecord(incoming());
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // 3. Published Jobs Collection (Non-PII listing details readable by guests & signed-in users; writes Admin only)
+    match /jobs/{jobId} {
+      allow get: if isValidId(jobId) && (existing().status == 'published' || isAdmin());
+      allow list: if existing().status == 'published' || isAdmin();
+
+      allow create: if isAdmin() &&
+        isValidId(jobId) &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().keys().hasAll(['restaurant', 'title', 'city', 'shift', 'age', 'salary', 'experience', 'notes', 'status', 'createdBy', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['restaurant', 'title', 'restaurantType', 'specialty', 'city', 'shift', 'age', 'salary', 'experience', 'notes', 'status', 'createdBy', 'createdAt', 'updatedAt']) &&
+        isValidJob(incoming());
+
+      allow update: if isAdmin() &&
+        isValidId(jobId) &&
+        isValidJob(incoming()) &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['restaurant', 'title', 'restaurantType', 'specialty', 'city', 'shift', 'age', 'salary', 'experience', 'notes', 'status', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(jobId);
+
+      // Protected Contact Info (Authenticated users ONLY - prevents unauthenticated phone scraping)
+      match /private/{contactId} {
+        allow get: if isSignedIn() && isValidId(jobId) && contactId == 'contact';
+        allow list: if false;
+
+        allow create: if isAdmin() &&
+          isValidId(jobId) &&
+          contactId == 'contact' &&
+          incoming().createdBy == request.auth.uid &&
+          incoming().keys().hasAll(['phone', 'createdBy', 'updatedAt']) &&
+          incoming().keys().hasOnly(['phone', 'createdBy', 'updatedAt']) &&
+          isValidJobContact(incoming());
+
+        allow update: if isAdmin() &&
+          isValidId(jobId) &&
+          contactId == 'contact' &&
+          isValidJobContact(incoming()) &&
+          incoming().createdBy == existing().createdBy &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['phone', 'updatedAt']);
+
+        allow delete: if isAdmin() && isValidId(jobId) && contactId == 'contact';
+      }
+    }
+
+    // 4. Pending Jobs Collection (Admin UID only for create/manage/delete)
+    match /pendingJobs/{pendingId} {
+      allow get: if isSignedIn() && isValidId(pendingId) && (existing().submittedBy == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().submittedBy == request.auth.uid || isAdmin());
+
+      allow create: if isAdmin() &&
+        isValidId(pendingId) &&
+        incoming().submittedBy == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().rejectionReason == '' &&
+        incoming().keys().hasAll(['submittedBy', 'submitterName', 'restaurant', 'title', 'city', 'shift', 'age', 'salary', 'experience', 'notes', 'phone', 'status', 'rejectionReason', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['submittedBy', 'submitterName', 'restaurant', 'title', 'restaurantType', 'specialty', 'city', 'shift', 'age', 'salary', 'experience', 'notes', 'phone', 'status', 'rejectionReason', 'createdAt', 'updatedAt']) &&
+        isValidPendingJob(incoming());
+
+      allow update: if isAdmin() &&
+        isValidId(pendingId) &&
+        existing().status == 'pending' &&
+        isValidPendingJob(incoming()) &&
+        incoming().submittedBy == existing().submittedBy &&
+        incoming().submitterName == existing().submitterName &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['restaurant', 'title', 'restaurantType', 'specialty', 'city', 'shift', 'age', 'salary', 'experience', 'notes', 'phone', 'status', 'rejectionReason', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(pendingId);
+    }
+
+    // 5. Job Applications Collection (Authenticated users only)
+    match /applications/{appId} {
+      allow get: if isSignedIn() && isValidId(appId) && (existing().applicantId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().applicantId == request.auth.uid || isAdmin());
+
+      allow create: if isSignedIn() &&
+        isValidId(appId) &&
+        incoming().applicantId == request.auth.uid &&
+        incoming().status == 'submitted' &&
+        incoming().keys().hasAll(['jobId', 'jobTitle', 'restaurant', 'applicantId', 'applicantName', 'applicantPhone', 'bio', 'cvFileName', 'status', 'createdAt']) &&
+        incoming().keys().hasOnly(['jobId', 'jobTitle', 'restaurant', 'applicantId', 'applicantName', 'applicantPhone', 'bio', 'cvFileName', 'cvSnapshot', 'status', 'createdAt']) &&
+        isValidApplication(incoming()) &&
+        exists(/databases/$(database)/documents/jobs/$(incoming().jobId));
+
+      allow update: if isSignedIn() &&
+        isValidId(appId) &&
+        (existing().applicantId == request.auth.uid || isAdmin()) &&
+        (!('status' in existing()) || existing().status == 'submitted') &&
+        incoming().status == 'hired' &&
+        incoming().hiredAt is timestamp &&
+        incoming().hiredAt <= request.time &&
+        isValidApplication(incoming()) &&
+        incoming().jobId == existing().jobId &&
+        incoming().jobTitle == existing().jobTitle &&
+        incoming().restaurant == existing().restaurant &&
+        incoming().applicantId == existing().applicantId &&
+        incoming().applicantName == existing().applicantName &&
+        incoming().applicantPhone == existing().applicantPhone &&
+        incoming().bio == existing().bio &&
+        incoming().cvFileName == existing().cvFileName &&
+        ((!('cvSnapshot' in existing()) && !('cvSnapshot' in incoming())) || incoming().cvSnapshot == existing().cvSnapshot) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'hiredAt']);
+
+      allow delete: if isSignedIn() && isValidId(appId) && (existing().applicantId == request.auth.uid || isAdmin());
+    }
+
+    // 5b. Verified Restaurant Ratings (One review per hired application; publicly readable, admin-moderated)
+    match /ratings/{ratingId} {
+      allow get: if isValidId(ratingId) && (existing().status == 'published' || isAdmin());
+      allow list: if existing().status == 'published' || isAdmin();
+
+      allow create: if isSignedIn() &&
+        isValidId(ratingId) &&
+        ratingId == incoming().applicationId &&
+        incoming().reviewerId == request.auth.uid &&
+        incoming().status == 'published' &&
+        incoming().keys().hasAll(['applicationId', 'jobId', 'restaurant', 'reviewerId', 'reviewerName', 'stars', 'comment', 'status', 'createdAt']) &&
+        incoming().keys().hasOnly(['applicationId', 'jobId', 'restaurant', 'reviewerId', 'reviewerName', 'stars', 'comment', 'status', 'createdAt']) &&
+        isValidRestaurantRating(incoming()) &&
+        exists(/databases/$(database)/documents/applications/$(ratingId)) &&
+        get(/databases/$(database)/documents/applications/$(ratingId)).data.applicantId == request.auth.uid &&
+        get(/databases/$(database)/documents/applications/$(ratingId)).data.status == 'hired' &&
+        get(/databases/$(database)/documents/applications/$(ratingId)).data.jobId == incoming().jobId &&
+        get(/databases/$(database)/documents/applications/$(ratingId)).data.restaurant == incoming().restaurant;
+
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(ratingId);
+    }
+
+    // 6. Broadcast Job Notifications Collection (Publicly readable alerts; Admin-only write)
+    match /notifications/{notifId} {
+      allow get: if isValidId(notifId) && (existing().audience == 'all' || isAdmin());
+      allow list: if existing().audience == 'all' || isAdmin();
+
+      allow create: if isAdmin() &&
+        isValidId(notifId) &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().audience == 'all' &&
+        incoming().keys().hasAll(['title', 'body', 'audience', 'createdBy', 'createdAt']) &&
+        incoming().keys().hasOnly(['title', 'body', 'jobId', 'audience', 'createdBy', 'createdAt']) &&
+        isValidNotification(incoming());
+
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(notifId);
+    }
+
+    // 7. Global App Configuration (Public settings doc read; Admin-only write)
+    match /appConfig/{configId} {
+      allow get: if configId == 'settings';
+      allow list: if false;
+
+      allow create: if isAdmin() &&
+        configId == 'settings' &&
+        incoming().keys().hasAll(['appTitle', 'whatsapp', 'email', 'bannerText', 'bannerEnabled', 'quickApplyEnabled', 'updatedAt']) &&
+        incoming().keys().hasOnly(['appTitle', 'whatsapp', 'email', 'bannerText', 'bannerEnabled', 'quickApplyEnabled', 'updatedAt']) &&
+        isValidAppConfig(incoming());
+
+      allow update: if isAdmin() &&
+        configId == 'settings' &&
+        isValidAppConfig(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['appTitle', 'whatsapp', 'email', 'bannerText', 'bannerEnabled', 'quickApplyEnabled', 'updatedAt']);
+
+      allow delete: if false;
+    }
+
+    // 8. Arabic Collections for Live Notification Service & Config Mirroring
+    // Pure-ASCII Unicode escapes:
+    //   \u0627\u0644\u0648\u0638\u0627\u0626\u0641 = Al-Wazaif (Jobs)
+    //   \u0625\u0634\u0639\u0627\u0631\u0627\u062a = Ishaarat (Notifications, with Hamza)
+    //   \u0627\u0634\u0639\u0627\u0631\u0627\u062a = Ishaarat (Notifications, plain Alif)
+    match /{arabicCollection}/{docId} {
+      allow get, list: if arabicCollection == '\u0627\u0644\u0648\u0638\u0627\u0626\u0641' ||
+        arabicCollection == '\u0625\u0634\u0639\u0627\u0631\u0627\u062a' ||
+        arabicCollection == '\u0627\u0634\u0639\u0627\u0631\u0627\u062a';
+      allow create, update, delete: if (
+        arabicCollection == '\u0627\u0644\u0648\u0638\u0627\u0626\u0641' ||
+        arabicCollection == '\u0625\u0634\u0639\u0627\u0631\u0627\u062a' ||
+        arabicCollection == '\u0627\u0634\u0639\u0627\u0631\u0627\u062a'
+      ) && isAdmin();
+    }
+
+    match /AppConfig/{docId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}

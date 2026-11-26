@@ -1,0 +1,6 @@
+{
+  "name": "وظائف المطاعم",
+  "description": "منصة التوظيف لقطاع المطاعم والضيافة في العراق مع النشر المباشر بموافقة الإدارة والتقديم السريع",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

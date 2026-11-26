@@ -1,0 +1,221 @@
+<resources>
+    <string name="app_name">وظائف المطاعم</string>
+    <string name="app_subtitle">منصة التوظيف لقطاع المطاعم والضيافة في العراق</string>
+
+    <!-- Auth & Onboarding -->
+    <string name="auth_welcome_title">مرحباً بك في وظائف المطاعم</string>
+    <string name="auth_welcome_desc">تصفّح أحدث فرص العمل في مطاعم وكافيهات العراق وقدّم بسهولة عبر سيرتك الذاتية.</string>
+    <string name="auth_sign_in_google">تسجيل الدخول عبر Google</string>
+    <string name="auth_signing_in">جارٍ تسجيل الدخول…</string>
+    <string name="auth_error_generic">تعذر إتمام تسجيل الدخول. يرجى المحاولة مرة أخرى.</string>
+    <string name="auth_error_missing_config">إعدادات تسجيل الدخول غير مكتملة.</string>
+    <string name="top_bar_user_cd">تسجيل الدخول أو إدارة الحساب</string>
+    <string name="top_bar_user_signed_in_cd">حساب المستخدم</string>
+    <string name="top_bar_admin_panel">لوحة الإدارة</string>
+    <string name="auth_signed_in_as">الحساب النشط:</string>
+    <string name="auth_admin_badge">حساب الإدارة المعتمد</string>
+    <string name="auth_open_admin_panel">فتح لوحة الإدارة</string>
+    <string name="auth_switch_account_hint">يمكنك تسجيل الخروج أو التبديل إلى حساب Google آخر.</string>
+    <string name="auth_close_sheet">إغلاق</string>
+
+    <string name="onboarding_title">أهلاً بك! ما هو اسمك؟</string>
+    <string name="onboarding_desc">أدخل اسمك الشخصي فقط للمتابعة. يمكنك التقديم على الوظائف أو نشر إعلان جديد في أي وقت.</string>
+    <string name="onboarding_name_label">الاسم الشخصي</string>
+    <string name="onboarding_name_hint">مثال: علي حسين الكعبي</string>
+    <string name="onboarding_phone_label">رقم الهاتف (اختياري)</string>
+    <string name="onboarding_city_label">المحافظة (اختياري)</string>
+    <string name="onboarding_save_continue">حفظ والمتابعة</string>
+
+    <!-- Navigation -->
+    <string name="nav_jobs">الوظائف</string>
+    <string name="nav_publish">نشر وظيفة</string>
+    <string name="nav_favorites">المفضلة</string>
+    <string name="nav_notifications">الإشعارات</string>
+    <string name="nav_profile">حسابي</string>
+    <string name="nav_admin">الإدارة</string>
+
+    <!-- Explore Jobs -->
+    <string name="search_jobs_hint">ابحث عن وظيفة أو اسم مطعم…</string>
+    <string name="all_cities">كل المحافظات</string>
+    <string name="all_shifts">كل الشفتات</string>
+    <string name="jobs_count_suffix">وظيفة متاحة</string>
+    <string name="empty_jobs_title">لا توجد وظائف مطابقة حالياً</string>
+    <string name="empty_jobs_desc">جرّب تغيير فلتر المحافظة أو كلمات البحث لعرض الوظائف المتاحة.</string>
+    <string name="retry_action">إعادة المحاولة</string>
+
+    <!-- Job Details & Quick Apply -->
+    <string name="job_details_title">تفاصيل الفرصة الوظيفية</string>
+    <string name="job_salary_label">الراتب</string>
+    <string name="job_shift_label">نظام العمل</string>
+    <string name="job_city_label">المحافظة</string>
+    <string name="job_age_label">العمر المطلوب</string>
+    <string name="job_experience_label">الخبرة المطلوبة</string>
+    <string name="job_notes_label">ملاحظات ومزايا إضافية</string>
+    <string name="job_phone_label">رقم التواصل</string>
+    <string name="apply_in_app">التقديم السريع</string>
+    <string name="call_now">اتصال</string>
+    <string name="whatsapp_now">واتساب</string>
+    <string name="share_job_action">مشاركة</string>
+    <string name="share_job_chooser_title">مشاركة تفاصيل الوظيفة عبر</string>
+    <string name="apply_sheet_title">تقديم طلب توظيف</string>
+    <string name="apply_name_label">الاسم الكامل</string>
+    <string name="apply_phone_label">رقم الهاتف للتواصل</string>
+    <string name="apply_bio_label">نبذة عن خبرتك في المطاعم</string>
+    <string name="apply_cv_label">ملف السيرة الذاتية (اختياري)</string>
+    <string name="apply_pick_cv">اختيار ملف PDF أو صورة</string>
+    <string name="apply_submit">إرسال الطلب</string>
+    <string name="apply_success">تم إرسال طلبك بنجاح!</string>
+
+    <!-- Publish Job -->
+    <string name="publish_screen_title">نشر إعلان وظيفة</string>
+    <string name="publish_screen_desc">يمكن لأي مستخدم نشر إعلان وظيفة مباشرةً. يُنشر الإعلان لجميع المستخدمين فور مراجعته والموافقة عليه من الإدارة.</string>
+    <string name="publish_restaurant_label">اسم المطعم أو الكافيه *</string>
+    <string name="publish_job_title_label">المسمى الوظيفي *</string>
+    <string name="publish_city_label">المحافظة *</string>
+    <string name="publish_shift_label">نوع الشفت *</string>
+    <string name="publish_salary_label">الراتب الشهري *</string>
+    <string name="publish_phone_label">رقم الهاتف للتواصل *</string>
+    <string name="publish_age_label">العمر المطلوب</string>
+    <string name="publish_experience_label">الخبرة المطلوبة</string>
+    <string name="publish_notes_label">ملاحظات إضافية (المنطقة، وجبة طعام، نقل…)</string>
+    <string name="publish_submit_button">إرسال للمراجعة والنشر</string>
+    <string name="publish_success_msg">تم إرسال إعلانك بنجاح! سيظهر للمستخدمين بعد موافقة الإدارة.</string>
+    <string name="my_submissions_title">إعلاناتي المرسلة</string>
+    <string name="status_pending">قيد المراجعة</string>
+    <string name="status_approved">تمت الموافقة والنشر</string>
+    <string name="status_rejected">مرفوض</string>
+
+    <!-- Favorites & Notifications -->
+    <string name="favorites_title">الوظائف المحفوظة</string>
+    <string name="favorites_empty_title">قائمة المفضلة فارغة</string>
+    <string name="favorites_empty_desc">اضغط على أيقونة القلب في أي وظيفة لحفظها والعودة إليها لاحقاً.</string>
+    <string name="notifications_title">التنبيهات والإشعارات</string>
+    <string name="notifications_empty_title">لا توجد إشعارات حالياً</string>
+    <string name="notifications_empty_desc">ستظهر هنا تنبيهات الإدارة وأهم الفرص الجديدة.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">ملفي الشخصي</string>
+    <string name="profile_edit_title">تحديث البيانات الشخصية</string>
+    <string name="profile_save_button">حفظ التعديلات</string>
+    <string name="profile_my_applications">طلباتي المقدمة</string>
+    <string name="profile_support_whatsapp">دعم واتساب</string>
+    <string name="profile_sign_out">تسجيل الخروج</string>
+
+    <!-- Admin -->
+    <string name="admin_title">لوحة الإدارة</string>
+    <string name="admin_tab_pending">طلبات النشر</string>
+    <string name="admin_tab_jobs">الوظائف المنشورة</string>
+    <string name="admin_tab_apps">طلبات المتقدمين</string>
+    <string name="admin_tab_settings">إعدادات وبث</string>
+    <string name="admin_approve_publish">موافقة ونشر</string>
+    <string name="admin_reject">رفض</string>
+    <string name="admin_direct_publish">نشر وظيفة مباشرة</string>
+    <string name="admin_delete_pending_cd">حذف سجل الطلب</string>
+    <string name="admin_delete_pending_title">حذف طلب النشر</string>
+    <string name="admin_delete_pending_message">هل تريد حذف طلب النشر هذا نهائياً؟</string>
+    <string name="admin_delete_approved_pending_message">هل تريد حذف هذا السجل من طلبات النشر؟ سيتم حذف السجل فقط ولن يتم حذف الوظيفة المنشورة.</string>
+    <string name="admin_delete_confirm">حذف السجل</string>
+    <string name="admin_edit_published_job_cd">تعديل الوظيفة</string>
+    <string name="admin_edit_published_job_title">تعديل بيانات الوظيفة المنشورة</string>
+    <string name="admin_save_job_changes">حفظ التعديلات</string>
+    <string name="admin_notify_users_on_update">إرسال إشعار للعملاء بالتحديث</string>
+    <string name="admin_notify_users_on_update_desc">عند التفعيل يصل تنبيه للعملاء بالتعديلات، وعند الإيقاف يتم التحديث بصمت.</string>
+
+    <!-- Guest Mode & In-App Auth Sheet -->
+    <string name="guest_sign_in_cta">تسجيل الدخول / إنشاء حساب</string>
+    <string name="guest_contact_locked">سجّل الدخول لعرض رقم الهاتف والتواصل</string>
+    <string name="guest_action_required_title">تسجيل الدخول مطلوب للمتابعة</string>
+    <string name="guest_action_required_desc">يمكنك تصفح جميع الوظائف وتفاصيلها بحرية. لإجراء اتصال، دردشة واتساب، تقديم طلب، أو حفظ المفضلة يرجى تسجيل الدخول بحساب Google وإدخال اسمك الشخصي.</string>
+    <string name="guest_publish_locked_desc">سجّل دخولك أو أنشئ حسابك بالاسم الشخصي لإرسال إعلان وظيفة ومراجعته من الإدارة.</string>
+    <string name="guest_favorites_locked_desc">سجّل دخولك لحفظ الوظائف المفضلة والرجوع إليها من أي جهاز.</string>
+    <string name="guest_profile_locked_desc">سجّل دخولك بحساب Google لإدارة ملفك الشخصي ومتابعة طلبات التقديم.</string>
+
+    <!-- Notifications Permission & Channel -->
+    <string name="notif_channel_name">إشعارات الوظائف الجديدة</string>
+    <string name="notif_channel_desc">تنبيهات فورية عند نشر وظيفة جديدة في المطاعم والكافيهات</string>
+    <string name="notif_permission_title">تفعيل إشعارات الهاتف</string>
+    <string name="notif_permission_desc">اسمح بالإشعارات ليصلك تنبيه على هاتفك عند نشر أي وظيفة جديدة حتى عند إغلاق التطبيق.</string>
+    <string name="notif_permission_enable">تفعيل الإشعارات</string>
+    <string name="notif_status_card_title">تنبيهات الوظائف عند إغلاق التطبيق</string>
+    <string name="notif_status_card_desc">يتم فحص الوظائف والإعلانات الجديدة كل ثانية بالخلفية لإرسال تنبيهات صوتية فوراً مثل التطبيقات العادية.</string>
+    <string name="notif_system_label">صلاحية الإشعارات</string>
+    <string name="notif_status_enabled">مفعّلة</string>
+    <string name="notif_status_disabled">غير مفعّلة</string>
+    <string name="notif_battery_label">العمل بالخلفية (البطارية)</string>
+    <string name="notif_battery_unrestricted">غير مقيّد</string>
+    <string name="notif_battery_restricted">مقيّد بتوفير البطارية</string>
+    <string name="notif_battery_desc">لاستمرار التحديث اللحظي كل ثانية وإرسال التنبيهات الصوتية فوراً عند إغلاق التطبيق، استثنِ التطبيق من تحسين البطارية في إعدادات النظام.</string>
+    <string name="notif_battery_fix_button">إعدادات البطارية بالنظام</string>
+    <string name="notif_open_settings_button">فتح إعدادات الإشعارات</string>
+    <string name="notif_test_button">إرسال إشعار تجريبي</string>
+    <string name="notif_test_notif_title">تجربة إشعارات وظائف المطاعم</string>
+    <string name="notif_test_notif_body">تم تفعيل التنبيهات بنجاح! ستصلك إشعارات الوظائف الجديدة حتى عند إغلاق التطبيق.</string>
+    <string name="notif_test_sent_snackbar">تم إرسال إشعار تجريبي وفحص الوظائف الجديدة بالخلفية.</string>
+    <string name="notif_test_need_permission">يرجى تفعيل صلاحية الإشعارات أولاً لإرسال التنبيه التجريبي.</string>
+    <string name="notif_enabled_snackbar">تم تفعيل إشعارات الوظائف الجديدة بنجاح.</string>
+    <string name="default_notification_channel_id" translatable="false">new_jobs_channel</string>
+    <string name="notif_fcm_default_title">فرصة عمل جديدة في المطاعم</string>
+    <string name="notif_fcm_default_body">تمت إضافة إعلان وظيفي جديد الآن، اضغط للاطلاع على التفاصيل.</string>
+
+    <!-- Filter Bar & Job Categories -->
+    <string name="filter_city_label">المدينة</string>
+    <string name="filter_restaurant_type_label">نوع المطعم</string>
+    <string name="filter_specialty_label">التخصص</string>
+    <string name="filter_all_option">الكل</string>
+    <string name="filter_clear_all">مسح التصفية</string>
+    <string name="publish_restaurant_type_label">نوع المطعم / المنشأة *</string>
+    <string name="publish_specialty_label">التخصص الوظيفي *</string>
+
+    <!-- Restaurant Ratings -->
+    <string name="app_status_submitted">قيد المتابعة</string>
+    <string name="app_status_hired">تم التوظيف</string>
+    <string name="confirm_hired_action">تأكيد إتمام التوظيف</string>
+    <string name="confirm_hired_success">تم تأكيد إتمام التوظيف! يمكنك الآن تقييم المطعم.</string>
+    <string name="rate_restaurant_button">قيّم المطعم</string>
+    <string name="rate_restaurant_title">تقييم المطعم بعد التوظيف</string>
+    <string name="rate_restaurant_subtitle">تقييمك يعزز الشفافية ويساعد المتقدمين الآخرين في اختيار بيئة العمل المناسبة.</string>
+    <string name="rate_stars_label">اختر تقييمك (من ١ إلى ٥ نجوم)</string>
+    <string name="rate_comment_label">شارك تجربتك مع المطعم (اختياري)</string>
+    <string name="rate_comment_hint">مثال: التزام بالراتب، تعامل محترم، وجبة ومواصلات…</string>
+    <string name="rate_submit_button">إرسال التقييم</string>
+    <string name="rate_success_msg">شكراً لك! تم نشر تقييمك الموثّق للمطعم.</string>
+    <string name="rated_badge_label">تم التقييم</string>
+    <string name="ratings_section_title">تقييمات المطعم والمصداقية</string>
+    <string name="ratings_verified_badge">تقييم موثّق بعد التوظيف</string>
+    <string name="ratings_empty_note">لا توجد تقييمات لهذا المطعم بعد. يظهر التقييم هنا بعد توظيف المتقدمين.</string>
+    <string name="admin_tab_ratings">التقييمات</string>
+
+    <!-- Appearance & Dark Mode -->
+    <string name="dark_mode_title">الوضع الليلي (Dark Mode)</string>
+    <string name="dark_mode_desc">تفعيل الألوان الداكنة لتقليل إجهاد العين في الإضاءة المنخفضة</string>
+
+    <!-- Simplified CV & Auto-Attach -->
+    <string name="cv_section_title">السيرة الذاتية (CV)</string>
+    <string name="cv_ready_badge">جاهزة للإرفاق التلقائي</string>
+    <string name="cv_empty_badge">غير مضافة</string>
+    <string name="cv_empty_desc">أنشئ نموذج سيرة ذاتية مبسط أو ارفع ملفك ليتم إرفاقه تلقائياً عند التقديم لأي وظيفة، مما يسرّع قبولك.</string>
+    <string name="cv_create_button">إنشاء نموذج CV</string>
+    <string name="cv_edit_button">تعديل النموذج</string>
+    <string name="cv_upload_button">رفع ملف CV</string>
+    <string name="cv_change_file_button">تغيير الملف</string>
+    <string name="cv_preview_file_button">معاينة الملف</string>
+    <string name="cv_remove_file_button">إزالة الملف</string>
+    <string name="cv_editor_title">نموذج السيرة الذاتية المبسط</string>
+    <string name="cv_editor_subtitle">أدخل بيانات خبرتك مرة واحدة ليتم إرفاقها تلقائياً في كل طلب توظيف.</string>
+    <string name="cv_specialty_label">التخصص الأساسي</string>
+    <string name="cv_experience_label">سنوات الخبرة</string>
+    <string name="cv_availability_label">الشفت المفضل / التفرغ</string>
+    <string name="cv_skills_label">المهارات والخبرات السابقة</string>
+    <string name="cv_skills_hint">مثال: خبرة ٣ سنوات في المشويات والمقبلات الشرقية، إدارة الطلبات والالتزام بالنظافة…</string>
+    <string name="cv_quick_skills_title">إضافة مهارات شائعة بلمسة واحدة:</string>
+    <string name="cv_save_button">حفظ السيرة الذاتية</string>
+    <string name="cv_clear_button">مسح السيرة الذاتية</string>
+    <string name="cv_saved_snackbar">تم حفظ سيرتك الذاتية بنجاح! سيتم إرفاقها تلقائياً عند التقديم.</string>
+    <string name="cv_file_saved_snackbar">تم حفظ ملف السيرة الذاتية للإرفاق التلقائي.</string>
+    <string name="cv_cleared_snackbar">تم مسح السيرة الذاتية المحفوظة.</string>
+    <string name="cv_auto_attached_title">تم إرفاق سيرتك الذاتية تلقائياً</string>
+    <string name="cv_auto_attached_desc">يمكنك إرسال الطلب فوراً أو تعديل التفاصيل لهذا الإعلان.</string>
+    <string name="cv_save_for_future_label">حفظ هذه البيانات كسيرتي الذاتية للإرفاق التلقائي لاحقاً</string>
+    <string name="cv_attached_summary_label">السيرة الذاتية المرفقة</string>
+    <string name="cv_preview_unavailable">لا يمكن فتح الملف من هذا الجهاز أو لا يوجد تطبيق داعم لفتحه.</string>
+</resources>

@@ -1,0 +1,305 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered job seeker or restaurant owner profile in Iraq Restaurant Jobs.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Full display name of the user."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Iraqi mobile phone number."
+        },
+        "city": {
+          "type": "string",
+          "description": "Iraqi governorate."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["seeker", "employer"],
+          "description": "Registered account role."
+        },
+        "favoriteJobIds": {
+          "type": "array",
+          "description": "Bounded list of favorited job document IDs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when registered (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "fullName", "phone", "city", "role", "favoriteJobIds", "createdAt", "updatedAt"]
+    },
+    "JobListing": {
+      "title": "JobListing",
+      "description": "Published restaurant/hospitality job vacancy in Iraq.",
+      "type": "object",
+      "properties": {
+        "restaurant": {
+          "type": "string",
+          "description": "Restaurant or cafe name."
+        },
+        "title": {
+          "type": "string",
+          "description": "Job title (e.g., Chef, Waiter, Barista)."
+        },
+        "city": {
+          "type": "string",
+          "description": "Governorate name."
+        },
+        "shift": {
+          "type": "string",
+          "description": "Shift type."
+        },
+        "age": {
+          "type": "string",
+          "description": "Preferred age range."
+        },
+        "salary": {
+          "type": "string",
+          "description": "Monthly salary description."
+        },
+        "experience": {
+          "type": "string",
+          "description": "Required experience."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional details and benefits."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Employer contact phone number."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Restaurant latitude coordinate."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Restaurant longitude coordinate."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID of admin who published the job."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["restaurant", "title", "city", "shift", "age", "salary", "experience", "notes", "phone", "latitude", "longitude", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PendingJob": {
+      "title": "PendingJob",
+      "description": "Employer-submitted job listing awaiting admin review.",
+      "type": "object",
+      "properties": {
+        "submittedBy": {
+          "type": "string",
+          "description": "UID of submitting user."
+        },
+        "restaurant": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "shift": {
+          "type": "string"
+        },
+        "age": {
+          "type": "string"
+        },
+        "salary": {
+          "type": "string"
+        },
+        "experience": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["submittedBy", "restaurant", "title", "city", "shift", "age", "salary", "experience", "notes", "phone", "latitude", "longitude", "status", "createdAt", "updatedAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Job seeker application submitted for a published job.",
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string"
+        },
+        "jobTitle": {
+          "type": "string"
+        },
+        "restaurant": {
+          "type": "string"
+        },
+        "applicantId": {
+          "type": "string"
+        },
+        "applicantName": {
+          "type": "string"
+        },
+        "applicantPhone": {
+          "type": "string"
+        },
+        "bio": {
+          "type": "string"
+        },
+        "cvFileName": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["jobId", "jobTitle", "restaurant", "applicantId", "applicantName", "applicantPhone", "bio", "cvFileName", "createdAt"]
+    },
+    "JobNotification": {
+      "title": "JobNotification",
+      "description": "Broadcast job alert visible to users.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "body", "createdBy", "createdAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global application settings controlled by Admin.",
+      "type": "object",
+      "properties": {
+        "appTitle": {
+          "type": "string"
+        },
+        "whatsapp": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "bannerText": {
+          "type": "string"
+        },
+        "bannerEnabled": {
+          "type": "boolean"
+        },
+        "quickApplyEnabled": {
+          "type": "boolean"
+        },
+        "adminSecretHash": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["appTitle", "whatsapp", "email", "bannerText", "bannerEnabled", "quickApplyEnabled", "adminSecretHash", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Admin privilege record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Registered user profiles isolated per user ID."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/JobListing" },
+      "description": "Published restaurant job vacancies."
+    },
+    "/pendingJobs/{pendingId}": {
+      "schema": { "$ref": "#/entities/PendingJob" },
+      "description": "Employer-submitted jobs awaiting admin approval."
+    },
+    "/applications/{appId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Applicant submissions linked to jobs."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/JobNotification" },
+      "description": "Broadcast job notifications."
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Global platform configuration (settings doc)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin privilege registry."
+    }
+  }
+}

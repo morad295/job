@@ -1,0 +1,6 @@
+{
+  "name": "وظائف المطاعم",
+  "description": "منصة التوظيف الذكية لقطاع المطاعم والضيافة في العراق مع الخرائط التفاعلية والمستشار الذكي واستوديو التصميم",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
